@@ -1,8 +1,9 @@
-.wrapper {
+.imageWrapper {
   width: 100%;
+  min-width: 0;
   height: auto;
   position: relative;
-  padding-top: 80%;
+  aspect-ratio: 5 / 4;
   background-color: #f2f4f5;
 }
 
