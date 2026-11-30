@@ -1,17 +1,52 @@
 .header {
   display: flex;
   width: 100%;
-  padding: 12px 24px;
-  background-color: white;
-  border-bottom: 1px solid #f2f4f5;
+  padding: 20px 24px 18px;
+  background-color: #fff;
+  border-bottom: 1px solid #e9edef;
   flex-direction: column;
-  gap: 12px;
+  gap: 4px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
 }
 
 .title {
-  font-size: 28px;
+  color: #202426;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
 }
 
 .date {
-  font-size: 16px;
+  color: #6c7072;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+@media (max-width: 520px) {
+  .header {
+    padding: 18px 16px 16px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .logo {
+    width: 26px;
+    height: 26px;
+  }
 }
