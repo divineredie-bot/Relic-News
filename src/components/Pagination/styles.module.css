@@ -80,14 +80,15 @@
 @media (max-width: 520px) {
   .pagination {
     gap: 6px;
-    overflow-x: auto;
     justify-content: center;
-    padding: 4px 2px 8px;
+    flex-wrap: wrap;
+    padding: 4px 0;
   }
 
   .page,
   .arrow {
     flex: 0 0 36px;
+    padding: 0;
   }
 
   .ellipsis {
