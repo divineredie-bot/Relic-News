@@ -2,23 +2,24 @@ import axios from "axios";
 
 const BASE_URL = import.meta.env.VITE_GUARDIAN_BASE_URL;
 const API_KEY = import.meta.env.VITE_GUARDIAN_API_KEY;
-console.log("BASE_URL:", BASE_URL);
-console.log("KEY exists:", !!API_KEY);
 
-export const getNews = async (query = "") => {
+export const getNews = async (query = "", page_number = 2, page_size = 10) => {
   try {
     const response = await axios.get(`${BASE_URL}search`, {
       params: {
         "api-key": API_KEY,
         q: query || undefined,
-        "show-fields": "headline,trailText,body,thumbnail",
+        "show-fields": "headline,trailText,thumbnail,byline",
         "order-by": "newest",
-        "page-size": 10,
+        "page-size": page_size,
+        page: page_number,
       },
     });
-    return response.data.response.results;
+
+    const { results, pages } = response.data.response;
+    return { results, pages };
   } catch (err) {
     console.error(err.response?.data || err);
-    return [];
+    return { results: [], pages: 0 };
   }
 };
